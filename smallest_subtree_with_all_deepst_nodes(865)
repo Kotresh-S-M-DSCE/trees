@@ -1,0 +1,62 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public TreeNode subtreeWithAllDeepest(TreeNode root) {
+        List<TreeNode> queue=new ArrayList<>();
+        List<Integer> list=new ArrayList<>();
+        int i=0;
+        queue.add(root);
+        list.add(i);
+        while(i<=queue.size()-1)
+        {
+            int temp=queue.size()-1;
+            list.add(temp+1);
+            while(i<=temp)
+            {
+                TreeNode node=queue.get(i++);
+                if(node.left!=null)
+                    queue.add(node.left);
+                if(node.right!=null)
+                    queue.add(node.right);
+            }
+        }
+        //0 1 3 7(list)
+        list.remove(list.size()-1);
+        i=list.size()-1;
+        Set<TreeNode> set=new HashSet<>();
+        int j=list.get(i--),k=queue.size()-1;
+        while(j<=k)
+            set.add(queue.get(j++));
+        if(set.size()==1)
+            return queue.get(queue.size()-1);
+        while(i>=0)
+        {
+            j=list.get(i);
+            k=list.get((i--)+1);
+            Set<TreeNode> local=new HashSet<>();
+            while(j<k)
+            {
+                if(set.contains(queue.get(j).left)||set.contains(queue.get(j).right))
+                    local.add(queue.get(j));
+                j++;
+            }
+            if(local.size()==1)
+                return local.iterator().next();
+            set=new HashSet<>(local);
+        }
+        return null;
+    }
+}
