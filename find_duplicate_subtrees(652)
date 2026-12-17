@@ -1,0 +1,93 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+ // 1(2(4))(3(2(4))(4))
+class Solution {
+    public String convert(int num)
+    {
+        if(num==0)
+            return "0";
+        int flag=0;
+        if(num<0)
+        {
+            flag=1;
+            num=-num;
+        }
+        StringBuilder sb=new StringBuilder();
+        while(num>0)
+        {
+            sb.append(num%10);
+            num/=10;
+        }
+        if(flag==1)
+            sb.append('-');
+        return sb.reverse().toString();
+    }
+    public String dfs(TreeNode root,Map<String,List<TreeNode>> map)
+    {
+        if(root==null)
+            return null;
+        StringBuilder sb=new StringBuilder();
+        String lft=dfs(root.left,map);
+        String rgt=dfs(root.right,map);
+        sb.append(convert(root.val));
+        if(lft==null&&rgt!=null)
+        {
+            sb.append("()");
+            sb.append('(');
+            sb.append(rgt);
+            sb.append(')');
+        }
+        else if(lft!=null&&rgt!=null)
+        {
+            sb.append('(');
+            sb.append(lft);
+            sb.append(")(");
+            sb.append(rgt);
+            sb.append(')');
+        }
+        else if(lft!=null&&rgt==null)
+        {
+            sb.append('(');
+            sb.append(lft);
+            sb.append(')');
+        }
+        else{}
+        if(map.containsKey(sb.toString()))
+        {
+            List<TreeNode> list=map.get(sb.toString());
+            list.add(root);
+        }
+        else
+        {
+            List<TreeNode> list=new ArrayList<>();
+            list.add(root);
+            map.put(sb.toString(),list);
+        }
+        return sb.toString();
+    }
+    public List<TreeNode> findDuplicateSubtrees(TreeNode root) {
+        List<TreeNode> ret=new ArrayList<>();
+        Map<String,List<TreeNode>> map=new HashMap<>();
+        dfs(root,map);
+        for(Map.Entry<String,List<TreeNode>> entry : map.entrySet())
+        {
+            List<TreeNode> list=entry.getValue();
+            if(list.size()>1)
+                ret.add(list.get(0));
+        }
+        return ret;
+    }
+}
