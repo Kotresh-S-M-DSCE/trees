@@ -1,0 +1,61 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    String str=null;
+    public void dfs(TreeNode root,StringBuilder sb)
+    {
+        StringBuilder temp=new StringBuilder(sb);
+        temp.append((char)(root.val+'a'));
+        if(root.left!=null&&root.right!=null)
+        {
+            dfs(root.left,temp);
+            dfs(root.right,temp);
+        }
+        else if(root.left!=null&&root.right==null)
+            dfs(root.left,temp);
+        else if(root.left==null&&root.right!=null)
+            dfs(root.right,temp);
+        else
+        {
+            if(str==null)
+                str=temp.toString();
+            else
+            {
+                int i=temp.length()-1,j=str.length()-1;
+                while(i>=1&&j>=1)
+                {
+                    if(temp.charAt(i)<str.charAt(j))
+                    {
+                        str=temp.toString();
+                        return;
+                    }
+                    else if(temp.charAt(i)>str.charAt(j))
+                        return;
+                    else{}
+                    i--;
+                    j--;
+                }
+                if((i==0&&j>0&&temp.charAt(i)<=str.charAt(j))||(i>0&&j==0&&temp.charAt(i)<str.charAt(j)))
+                    str=temp.toString();
+            }
+        }
+    }
+    public String smallestFromLeaf(TreeNode root) {
+        dfs(root,new StringBuilder());
+        StringBuilder sb=new StringBuilder(str);
+        return sb.reverse().toString();
+    }
+}
