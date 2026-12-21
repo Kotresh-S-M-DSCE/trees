@@ -1,0 +1,49 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean isCousins(TreeNode root, int x, int y) {
+        List<TreeNode> queue=new ArrayList<>();
+        queue.add(root);
+        int i=0;
+        while(i<=queue.size()-1)
+        {
+            int temp=queue.size()-1,flag1=0;
+            while(i<=temp)
+            {
+                TreeNode node=queue.get(i++);
+                if(node.left!=null&&node.right!=null&&(node.left.val==x||node.right.val==x)&&(node.left.val==y||node.right.val==y))
+                    return false;
+                if(flag1==0&&(node.val==x||node.val==y))
+                {
+                    if(node.val==x)
+                        x=-1;
+                    else
+                        y=-1;
+                    flag1=1;
+                }
+                if(flag1==1&&(node.val==x||node.val==y))
+                    return true;
+                if(node.left!=null)
+                    queue.add(node.left);
+                if(node.right!=null)
+                    queue.add(node.right);
+            }
+            if(flag1==1)
+                return false;
+        }
+        return false;
+    }
+}
