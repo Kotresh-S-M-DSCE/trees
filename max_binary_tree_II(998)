@@ -1,0 +1,51 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public void inorder(TreeNode root,List<Integer> list)
+    {
+        if(root==null)
+            return;
+        inorder(root.left,list);
+        list.add(root.val);
+        inorder(root.right,list);
+    }
+    public TreeNode divAndCon(List<Integer> list,int low,int high)
+    {
+        if(low>high)
+            return null;
+        if(low==high)
+            return new TreeNode(list.get(low));
+        int max=-1,i,ind=-1;
+        for(i=low;i<=high;i++)
+        {
+            if(list.get(i)>max)
+            {
+                max=list.get(i);
+                ind=i;
+            }
+        }
+        TreeNode node=new TreeNode(max);
+        node.left=divAndCon(list,low,ind-1);
+        node.right=divAndCon(list,ind+1,high);
+        return node;
+    }
+    public TreeNode insertIntoMaxTree(TreeNode root, int val) {
+        List<Integer> list=new ArrayList<>();
+        inorder(root,list);
+        list.add(val);
+        return divAndCon(list,0,list.size()-1);
+    }
+}
